@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "875367422438",
+    "project_id": "miaged-tp2-d8048",
+    "storage_bucket": "miaged-tp2-d8048.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:875367422438:android:692b0110466c635bf95e27",
+        "android_client_info": {
+          "package_name": "com.example.miaged"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDM5Sbe59DYVocKeMo9fqzW1lALhuTk7ng"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function validProfile() {
+      let profile = request.resource.data;
+      let fields = ['birthday', 'address', 'postalCode', 'city'];
+      return profile.keys().hasOnly(fields) && profile.keys().hasAll(fields)
+        && profile.birthday is string
+        && (profile.birthday == '' || profile.birthday.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}'))
+        && profile.address is string && profile.address.size() <= 200
+        && profile.postalCode is string && profile.postalCode.matches('[0-9]{0,20}')
+        && profile.city is string && profile.city.size() <= 100;
+    }
+
+    function validClothingText(value, maxLength) {
+      return value is string && value.size() <= maxLength
+        && value.matches('.*\\S.*');
+    }
+
+    function validClothing() {
+      let clothing = request.resource.data;
+      let fields = ['ownerUid', 'title', 'category', 'size', 'brand', 'price', 'image', 'createdAt'];
+      return clothing.keys().hasOnly(fields) && clothing.keys().hasAll(fields)
+        && owns(clothing.ownerUid)
+        && validClothingText(clothing.title, 100)
+        && validClothingText(clothing.size, 24)
+        && validClothingText(clothing.brand, 80)
+        && clothing.category in ['Haut', 'Pull', 'Pantalon', 'Short', 'Jupe', 'Robe', 'Veste', 'Manteau', 'Autre']
+        && clothing.price is int && clothing.price > 0 && clothing.price <= 9999999
+        && clothing.image is bytes && clothing.image.size() > 3 && clothing.image.size() <= 256000
+        && clothing.createdAt == request.time;
+    }
+
+    match /clothes/{clothingId} {
+      allow read: if request.auth != null;
+      allow create: if !clothingId.matches('demo-.*') && validClothing();
+    }
+
+    match /users/{uid} {
+      allow get: if owns(uid);
+      allow create, update: if owns(uid) && validProfile();
+
+      match /cart/{clothingId} {
+        allow read, delete: if owns(uid);
+        allow create, update: if owns(uid)
+          && request.resource.data.keys().hasOnly(['addedAt'])
+          && request.resource.data.addedAt == request.time
+          && exists(/databases/$(database)/documents/clothes/$(clothingId));
+      }
+    }
+  }
+}

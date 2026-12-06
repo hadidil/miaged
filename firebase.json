@@ -1,0 +1,41 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "miaged-tp2-d8048",
+          "appId": "1:875367422438:android:692b0110466c635bf95e27",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "miaged-tp2-d8048",
+          "configurations": {
+            "android": "1:875367422438:android:692b0110466c635bf95e27",
+            "ios": "1:875367422438:ios:90576eb166ae6395f95e27",
+            "macos": "1:875367422438:ios:90576eb166ae6395f95e27",
+            "web": "1:875367422438:web:5ebb74516c55f2b0f95e27",
+            "windows": "1:875367422438:web:53f23f4ddb3135fef95e27"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "emulators": {
+    "auth": {
+      "host": "127.0.0.1",
+      "port": 9099
+    },
+    "firestore": {
+      "host": "127.0.0.1",
+      "port": 8080
+    },
+    "ui": {
+      "enabled": false
+    }
+  }
+}
